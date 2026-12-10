@@ -1,0 +1,92 @@
+#+title: xyz 的 Emacs 配置
+#+startup: overview
+
+* 按键配置
+
+配置主要位于 =modules/xyz-keybinding.el=，编辑相关按键散布在
+=modules/xyz-edit.el=、=modules/xyz-completion.el=。
+
+** meow（模态编辑）
+
+由 =xyz-keybinding.el= 中的 =meow-setup= 配置，启用了 =meow-global-mode=。
+默认进入 =normal= 状态，=i= 进入插入状态，=ESC= 返回 normal。
+
+*** motion 状态
+
+| 键 | 命令 | 说明 |
+|----+------+------|
+| =j= | =meow-next= | 下一行 |
+| =k= | =meow-prev= | 上一行 |
+| =ESC= | =ignore= | 不切换状态 |
+
+*** normal 状态
+
+| 键 | 命令 | 说明 |
+|----+------+------|
+| =0= ~ =9= | =meow-expand-N= | 数字选择扩展 |
+| =-= | =negative-argument= | 负数参数 |
+| =;= | =meow-reverse= | 反向选择 |
+| =,= | =meow-inner-of-thing= | 选择对象内部 |
+| =.= | =meow-bounds-of-thing= | 选择对象边界 |
+| =[= | =meow-beginning-of-thing= | 跳到对象开头 |
+| =]= | =meow-end-of-thing= | 跳到对象结尾 |
+| =a= | =meow-append= | 在光标后插入 |
+| =A= | =meow-open-below= | 在下方新行插入 |
+| =b= | =meow-back-word= | 后退一个词 |
+| =B= | =meow-back-symbol= | 后退一个符号 |
+| =c= | =meow-change= | 修改 |
+| =d= | =meow-delete= | 删除 |
+| =D= | =meow-backward-delete= | 向前删除 |
+| =e= | =meow-next-word= | 前进一个词 |
+| =E= | =meow-next-symbol= | 前进一个符号 |
+| =f= | =meow-find= | 查找字符 |
+| =g= | =meow-cancel-selection= | 取消选择 |
+| =G= | =meow-grab= | 抓取区域 |
+| =h= | =meow-left= | 左移 |
+| =H= | =meow-left-expand= | 向左扩展选择 |
+| =i= | =meow-insert= | 进入插入状态 |
+| =I= | =meow-open-above= | 在上方新行插入 |
+| =j= | =meow-next= | 下一行 |
+| =J= | =meow-next-expand= | 向下扩展选择 |
+| =k= | =meow-prev= | 上一行 |
+| =K= | =meow-prev-expand= | 向上扩展选择 |
+| =l= | =meow-right= | 右移 |
+| =L= | =meow-right-expand= | 向右扩展选择 |
+| =m= | =meow-join= | 连接行 |
+| =n= | =meow-search= | 搜索 |
+| =o= | =meow-block= | 选择块 |
+| =O= | =meow-to-block= | 跳到块 |
+| =p= | =meow-yank= | 粘贴 |
+| =q= | =meow-quit= | 退出 |
+| =Q= | =meow-goto-line= | 跳转行 |
+| =r= | =meow-replace= | 替换 |
+| =R= | =meow-swap-grab= | 交换抓取 |
+| =s= | =meow-kill= | 剪切 |
+| =t= | =meow-till= | 跳到字符前 |
+| =u= | =meow-undo= | 撤销 |
+| =U= | =meow-undo-in-selection= | 撤销选择内修改 |
+| =v= | =meow-visit= | 访问 |
+| =w= | =meow-mark-word= | 标记词 |
+| =W= | =meow-mark-symbol= | 标记符号 |
+| =x= | =meow-line= | 选择行 |
+| =X= | =meow-goto-line= | 跳转行 |
+| =y= | =meow-save= | 复制 |
+| =Y= | =meow-sync-grab= | 同步抓取 |
+| =z= | =meow-pop-selection= | 弹出选择 |
+| ='= | =repeat= | 重复上次命令 |
+| =ESC= | =ignore= | 不切换状态 |
+
+*** leader 键（SPC）
+
+| 键 | 命令 | 说明 |
+|----+------+------|
+| =SPC 0= ~ =SPC 9= | =meow-digit-argument= | 数字参数 |
+| =SPC /= | =meow-keypad-describe-key= | 查询按键 |
+| =SPC ?= | =meow-cheatsheet= | 显示速查表 |
+
+*** 其它默认行为
+
+- 插入状态按 =ESC= 回到 normal 状态。
+- 可视选择通过 =meow-visual= 相关命令操作，取消用 =g=。
+
+
