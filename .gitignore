@@ -1,0 +1,39 @@
+# straight.el 生成内容（versions 锁文件建议保留并提交）
+straight/repos/
+straight/build/
+straight/build-cache.el
+
+# 原生编译缓存
+eln-cache/
+*.eln
+*.elc
+
+# package.el（如果使用）
+elpa/
+
+# Emacs 运行时生成的数据
+.cache/
+var/
+transient/
+url/
+eshell/
+bookmarks
+recentf.eld
+.org-id-locations
+
+# org-roam 数据库
+org-roam.db
+*.sqlite
+
+# 自动保存、备份、锁文件
+*~
+\#*\#
+.\#*
+*.~undo-tree~
+
+# Emacs 自定义变量
+custom.el
+
+# 其他
+.DS_Store
+Thumbs.db
